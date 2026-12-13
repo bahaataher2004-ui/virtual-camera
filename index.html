@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الكاميرا</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #f1f3f8;
+  padding: 25px;
+}
+button {
+  padding: 14px 25px;
+  margin: 10px;
+  border: 0;
+  border-radius: 12px;
+  background: #3156bd;
+  color: white;
+  font-size: 18px;
+}
+video {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<h2>مرحباً بك</h2>
+<p>اضغط أدناه للسماح بتشغيل الكاميرا.</p>
+<p>لن يتم التقاط الصور أو إرسالها إلى أي جهة.</p>
+<button onclick="startCamera()">تشغيل الكاميرا</button>
+<button onclick="stopCamera()">إيقاف الكاميرا</button>
+<video id="camera" autoplay playsinline></video>
+
+<script>
+let stream;
+
+async function startCamera() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: true,
+      audio: false
+    });
+    document.getElementById("camera").srcObject = stream;
+  } catch (error) {
+    alert("تعذر تشغيل الكاميرا. تحقق من الإذن.");
+  }
+}
+
+function stopCamera() {
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+  }
+  document.getElementById("camera").srcObject = null;
+}
+</script>
+</body>
+</html>
